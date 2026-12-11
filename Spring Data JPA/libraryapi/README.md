@@ -1,0 +1,42 @@
+# Para rodar PGADMIN4 E POSTGRESQL:
+
+## Criando network de containers
+```
+docker network create library-network
+```
+
+## Rodar container Postgre na versão 16.3
+```
+docker run --name librarydb -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library -d --network librart-network postgres:16.3
+```
+
+## Rodar Pgadmin4
+```
+docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin -d --network library-network dpage/pgadmin4:8.9
+```
+
+# Comandos SQL:
+
+```
+create table autor(
+id uuid not null primary key,
+nome varchar(100) not null,
+data_nascimento date not null,
+nacionalidade varchar(50) not null
+);
+```
+
+```
+create table livro (
+id uuid not null primary key,
+isbn varchar(20) not null,
+titulo varchar(150) not null,
+data_publicacao date not null,
+genero varchar(30) not null,
+preco numeric (18, 2),
+id_autor uuid not null references autor(id),
+constraint chk_genero check (genero in ('FICCAO', 'FANTASIA', 'MISTERIO', 'ROMANCE', 'BIOGRAFIA', 'CIENCIA'))
+); 
+```
+
+
