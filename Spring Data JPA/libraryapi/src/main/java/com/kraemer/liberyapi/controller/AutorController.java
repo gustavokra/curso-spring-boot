@@ -7,6 +7,9 @@ import com.kraemer.liberyapi.service.AutorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
 
 @RestController
 @RequestMapping("autores")
@@ -20,9 +23,17 @@ public class AutorController {
     }
 
     @PostMapping
-    public ResponseEntity salvar(@RequestBody AutorDTO autor) {
+    public ResponseEntity<Void> salvar(@RequestBody AutorDTO autor) {
         Autor autorEntidade = autor.mapearParaAutor();
         service.salvar(autorEntidade);
-        return new ResponseEntity("Autor salvo com sucesso! " + autor, HttpStatus.CREATED);
+
+        // http:localhost:8080/autores/b808e1bb-1357-4e65-ba58-11aecbe6b3a9
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(autorEntidade.getId())
+                .toUri();
+
+        return ResponseEntity.created(location).build();
     }
 }
