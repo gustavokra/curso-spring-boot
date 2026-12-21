@@ -3,10 +3,13 @@ package com.kraemer.liberyapi.controller.dto;
 import com.kraemer.liberyapi.model.Autor;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
-public record AutorDTO(String nome,
-                       LocalDate dataNascimento,
-                       String nacionalidade) {
+public record AutorDTO(
+        UUID id,
+        String nome,
+        LocalDate dataNascimento,
+        String nacionalidade) {
 
     public Autor mapearParaAutor() {
         Autor autor = new Autor();

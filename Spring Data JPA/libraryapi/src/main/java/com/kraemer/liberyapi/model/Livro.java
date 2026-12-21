@@ -29,7 +29,7 @@ public class Livro {
     private LocalDate dataPublicacao;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "ganero", length = 30, nullable = false)
+    @Column(name = "genero", length = 30, nullable = false)
     private GeneroLivro genero;
 
     @Column(name = "preco", scale = 2, precision = 18)
