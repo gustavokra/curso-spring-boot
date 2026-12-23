@@ -2,6 +2,7 @@ package com.kraemer.liberyapi.controller;
 
 
 import com.kraemer.liberyapi.controller.dto.AutorDTO;
+import com.kraemer.liberyapi.controller.dto.ErroResposta;
 import com.kraemer.liberyapi.model.Autor;
 import com.kraemer.liberyapi.service.AutorService;
 import org.apache.coyote.Response;
