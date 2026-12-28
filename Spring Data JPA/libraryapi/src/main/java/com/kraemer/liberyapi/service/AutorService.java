@@ -1,8 +1,11 @@
 package com.kraemer.liberyapi.service;
 
+import com.kraemer.liberyapi.exceptions.OperaçãoNãoPermitidaExepiton;
 import com.kraemer.liberyapi.model.Autor;
 import com.kraemer.liberyapi.repository.AutorRepository;
+import com.kraemer.liberyapi.repository.LivroRepository;
 import com.kraemer.liberyapi.validator.AutorValidator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,15 +13,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class AutorService {
 
     private final AutorRepository repository;
     private final AutorValidator validator;
-
-    public AutorService(AutorRepository repository, AutorValidator validator) {
-        this.repository = repository;
-        this.validator = validator;
-    }
+    private final LivroRepository livroRepository;
 
     public Autor salvar(Autor autor) {
         validator.validar(autor);
@@ -38,6 +38,10 @@ public class AutorService {
     }
 
     public void deletar(Autor autor) {
+        if(possuiLivro(autor)) {
+            throw new OperaçãoNãoPermitidaExepiton("" +
+                    "Não é permitido um Autor que possui livros cadastrados");
+        }
         repository.delete(autor);
     }
 
@@ -55,5 +59,9 @@ public class AutorService {
         }
 
         return repository.findAll();
+    }
+
+    public boolean possuiLivro(Autor autor) {
+        return livroRepository.existsByAutor(autor);
     }
 }

@@ -1,8 +1,11 @@
 package com.kraemer.liberyapi.validator;
 
+import com.kraemer.liberyapi.exceptions.RegistroDuplicadoException;
 import com.kraemer.liberyapi.model.Autor;
 import com.kraemer.liberyapi.repository.AutorRepository;
 import org.springframework.stereotype.Component;
+
+import java.util.Optional;
 
 @Component
 public class AutorValidator {
@@ -14,6 +17,20 @@ public class AutorValidator {
     }
 
     public void validar(Autor autor) {
+        if(existeAutorCadastrado(autor)) {
+            throw new RegistroDuplicadoException("Autor já cadastrado!");
+        }
+    }
 
+    private boolean existeAutorCadastrado(Autor autor) {
+        Optional<Autor> autorEncontrado = repository.findByNomeAndDataNascimentoAndNacionalidade(
+                autor.getNome(), autor.getDataNascimento(), autor.getNacionalidade()
+        );
+
+        if(autor.getId() == null) {
+            return autorEncontrado.isPresent();
+        }
+
+        return !autor.getId().equals(autorEncontrado.get().getId()) && autorEncontrado.isPresent();
     }
 }

@@ -117,7 +117,7 @@ public class AutorRepositoryTest {
 
     @Test
     void listarLivrosAutor() {
-        UUID id = UUID.fromString("420ae965-8730-484a-8113-a5aa0c5bd19d");
+        UUID id = UUID.fromString("5acf0ce0-c1cb-4391-9f82-c9c34a42ac85");
         var autor = repository.findById(id).get();
 
         List<Livro> livrosLista = livroRepository.findByAutor(autor);
