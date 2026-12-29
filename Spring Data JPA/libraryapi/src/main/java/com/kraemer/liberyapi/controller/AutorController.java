@@ -7,6 +7,7 @@ import com.kraemer.liberyapi.exceptions.OperaçãoNãoPermitidaExepiton;
 import com.kraemer.liberyapi.exceptions.RegistroDuplicadoException;
 import com.kraemer.liberyapi.model.Autor;
 import com.kraemer.liberyapi.service.AutorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +27,7 @@ public class AutorController {
     private final AutorService service;
 
     @PostMapping
-    public ResponseEntity<Object> salvar(@RequestBody AutorDTO autor) {
+    public ResponseEntity<Object> salvar(@RequestBody @Valid AutorDTO autor) {
 
         try {
             Autor autorEntidade = autor.mapearParaAutor();
